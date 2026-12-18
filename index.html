@@ -2,680 +2,269 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Freiwillige Feuerwehr Ahornberg</title>
-    <meta name="description" content="Freiwillige Feuerwehr Ahornberg - Retten, Loeschen, Bergen, Schuetzen. Infos zu Einsaetzen, Dienstplan, Jugendfeuerwehr und mehr.">
-    <meta name="keywords" content="Feuerwehr, Ahornberg, Konradsreuth, Freiwillige Feuerwehr, Jugendfeuerwehr, Einsätze, Dienstplan">
-    <meta name="author" content="Freiwillige Feuerwehr Ahornberg e.V.">
-    <meta name="theme-color" content="#e63946">
-    <!-- Open Graph / Social Media Vorschau -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Freiwillige Feuerwehr Ahornberg – Retten, Löschen, Bergen, Schützen</title>
+    <meta name="description" content="Freiwillige Feuerwehr Ahornberg: Einsatzarchiv seit 2015, Dienstplan, Jugendfeuerwehr, Galerie und Kontakt. Rund um die Uhr für Konradsreuth im Einsatz.">
+    <meta name="theme-color" content="#12100e">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Freiwillige Feuerwehr Ahornberg">
-    <meta property="og:description" content="Retten • Löschen • Bergen • Schützen. Infos zu Einsätzen, Dienstplan, Jugendfeuerwehr und mehr.">
-    <meta property="og:url" content="https://www.ffw-ahornberg.de/">
-    <meta property="og:image" content="https://www.ffw-ahornberg.de/favicon.png">
     <meta property="og:site_name" content="Freiwillige Feuerwehr Ahornberg">
+    <meta property="og:title" content="Freiwillige Feuerwehr Ahornberg – Retten, Löschen, Bergen, Schützen">
+    <meta property="og:description" content="Freiwillige Feuerwehr Ahornberg: Einsatzarchiv seit 2015, Dienstplan, Jugendfeuerwehr, Galerie und Kontakt. Rund um die Uhr für Konradsreuth im Einsatz.">
     <meta property="og:locale" content="de_DE">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Freiwillige Feuerwehr Ahornberg">
-    <meta name="twitter:description" content="Retten • Löschen • Bergen • Schützen. Infos zu Einsätzen, Dienstplan, Jugendfeuerwehr und mehr.">
-    <meta name="twitter:image" content="https://www.ffw-ahornberg.de/favicon.png">
-    <link rel="icon" href="favicon.png" type="image/png">
-    <link rel="apple-touch-icon" href="favicon.png">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="preload" href="assets/fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+    <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
-    <header>
-        <nav class="container">
-            <div class="logo">
-                <img src="ffw.gif" alt="Feuerwehr Ahornberg Logo">
-                <span class="logo-text">Feuerwehr Ahornberg</span>
-            </div>
-            <ul class="nav-links">
-                <li><a href="#home">Start</a></li>
-                <li><a href="#about">Über uns</a></li>
-                <li><a href="#services">Einsatzbereiche</a></li>
-                <li><a href="#deployments">Einsätze</a></li>
-                <li><a href="#service-plan">Dienstplan</a></li>
-                <li><a href="#youth-schedule">Jugendfeuerwehr</a></li>
-                <li><a href="#gallery">Galerie</a></li>
-                <li><a href="#impressum">Impressum</a></li>
-            </ul>
-            <button class="hamburger" id="hamburgerBtn" aria-label="Menü öffnen">
-                <span></span>
-                <span></span>
-                <span></span>
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="index.html">
+                <img class="brand-mark" src="assets/img/logo.svg" alt="" width="26" height="30">
+                <span class="brand-text">
+                    <span class="brand-name">FF Ahornberg</span>
+                    <span class="brand-sub">Retten &middot; L&ouml;schen &middot; Bergen &middot; Sch&uuml;tzen</span>
+                </span>
+            </a>
+            <nav class="nav" aria-label="Hauptnavigation">
+                <a href="index.html" aria-current="page">Start</a>
+                <a href="einsaetze.html">Einsätze</a>
+                <a href="dienstplan.html">Dienstplan</a>
+                <a href="galerie.html">Galerie</a>
+                <a href="ueber-uns.html">Über uns</a>
+                <a href="kontakt.html">Kontakt</a>
+            </nav>
+            
+            <button class="menu-toggle" type="button" aria-label="Men&uuml; &ouml;ffnen" aria-expanded="false" aria-controls="mobileNav">
+                <span></span><span></span><span></span>
             </button>
-        </nav>
+        </div>
     </header>
 
-    <!-- Mobile Navigation Overlay -->
-    <nav class="mobile-nav" id="mobileNav">
-        <a href="#home" class="mobile-nav-link">🏠 Start</a>
-        <a href="#about" class="mobile-nav-link">ℹ️ Über uns</a>
-        <a href="#services" class="mobile-nav-link">🔥 Einsatzbereiche</a>
-        <a href="#deployments" class="mobile-nav-link">🚨 Einsätze</a>
-        <a href="#service-plan" class="mobile-nav-link">📅 Dienstplan</a>
-        <a href="#youth-schedule" class="mobile-nav-link">👧 Jugendfeuerwehr</a>
-        <a href="#gallery" class="mobile-nav-link">🖼️ Galerie</a>
-        <a href="#impressum" class="mobile-nav-link">📄 Impressum</a>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
+        <a href="index.html" aria-current="page"><small>01</small>Start</a>
+        <a href="einsaetze.html"><small>02</small>Einsätze</a>
+        <a href="dienstplan.html"><small>03</small>Dienstplan</a>
+        <a href="galerie.html"><small>04</small>Galerie</a>
+        <a href="ueber-uns.html"><small>05</small>Über uns</a>
+        <a href="kontakt.html"><small>06</small>Kontakt</a>
+        <a href="dienstplan.html#jugend"><small>07</small>Jugendfeuerwehr</a>
+        <a href="impressum.html"><small>08</small>Impressum</a>
     </nav>
 
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h1>Freiwillige Feuerwehr<br>Ahornberg</h1>
-                <p>Retten • Löschen • Bergen • Schützen</p>
-                <a href="#about" class="cta-button">Mehr erfahren</a>
+    <section class="hero">
+        <div class="wrap">
+            <span class="hero-kicker">Freiwillige Feuerwehr Ahornberg &middot; Landkreis Hof</span>
+            <h1>Wenn es z&auml;hlt,<br><em>sind wir da.</em></h1>
+            <p class="hero-lead">Ehrenamtliche Einsatzkr&auml;fte aus Ahornberg und Umgebung &ndash; rund um die Uhr alarmierbar f&uuml;r Br&auml;nde, technische Hilfe und alles, was sonst niemand &uuml;bernimmt.</p>
+            <div class="hero-actions">
+                <a class="btn btn--red" href="einsaetze.html">Einsatzarchiv ansehen</a>
+                <a class="btn btn--ghost" href="ueber-uns.html">Die Feuerwehr kennenlernen</a>
             </div>
         </div>
     </section>
 
-    <main>
-        <section id="about" class="section">
-            <div class="container">
-                <h2 class="section-title">Über uns</h2>
-                <div class="cards-grid">
-                    <div class="card float-animation">
-                        <span class="icon">🚒</span>
-                        <h3>Unsere Mission</h3>
-                        <p>Als Freiwillige Feuerwehr Ahornberg e.V. sind wir rund um die Uhr für die Sicherheit unserer Gemeinde da. Wir schützen Leben, Eigentum und Umwelt in Konradsreuth und der gesamten Region zwischen Fichtelgebirge und Frankenwald.</p>
-                    </div>
-                    <div class="card float-animation" style="animation-delay: 0.3s;">
-                        <span class="icon">👨‍🚒</span>
-                        <h3>Unser Team</h3>
-                        <p>Unter der kompetenten Leitung von Kommandant Sebastian Großmann stehen unsere hochmotivierten ehrenamtlichen Feuerwehrmänner und -frauen bereit, um im Ernstfall schnell und professionell zu helfen.</p>
-                    </div>
-                    <div class="card float-animation" style="animation-delay: 0.6s;">
-                        <span class="icon">🏔️</span>
-                        <h3>Unser Standort</h3>
-                        <p>Ahornberg ist ein malerisches Dorf mit etwa 400 Einwohnern auf 673m über dem Meeresspiegel. Eingebettet zwischen dem Fichtelgebirge und dem Frankenwald sind wir Teil der Gemeinde Konradsreuth in Oberfranken.</p>
-                    </div>
-                </div>
+    <section class="stats" aria-label="Zahlen zur Feuerwehr">
+        <div class="wrap stats-grid">
+            <div class="stat"><b data-stat="total">93</b><span>dokumentierte Eins&auml;tze</span></div>
+            <div class="stat"><b data-stat="range">2015&ndash;2026</b><span>Jahre im Archiv</span></div>
+            <div class="stat"><b data-stat="brand">Brand</b><span>Brandeins&auml;tze</span></div>
+            <div class="stat"><b data-stat="thl">THL</b><span>Technische Hilfeleistungen</span></div>
+        </div>
+    </section>
 
-                <div class="weather-widget">
-                    <div class="weather-content">
-                        <div class="weather-title">
-                            🌤️ Aktuelles Wetter Ahornberg
-                        </div>
-                        <div id="weather-info" class="weather-loading">
-                            Wetterdaten werden geladen...
-                        </div>
-                    </div>
+    <section class="section" id="ueber-uns">
+        <div class="wrap split">
+            <div class="prose">
+                <div class="section-head">
+                    <span class="eyebrow">01 &mdash; Wer wir sind</span>
+                    <h2>Ein Dorf.<br>Eine Feuerwehr.</h2>
                 </div>
-            </div>
-        </section>
-
-        <section class="emergency-section">
-            <div class="container">
-                <div class="emergency-content">
-                    <h2>Im Notfall</h2>
-                    <div class="emergency-number">112</div>
-                    <p class="emergency-description">Europäischer Notruf - Feuerwehr, Rettungsdienst, Notarzt</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="services" class="section">
-            <div class="container">
-                <h2 class="section-title">Unsere Einsatzbereiche</h2>
-                <div class="cards-grid">
-                    <div class="card">
-                        <span class="icon">🔥</span>
-                        <h3>Brandbekämpfung</h3>
-                        <p>Professionelle Löscharbeiten bei Bränden aller Art - von Kleinbränden bis hin zu Großeinsätzen. Ausgerüstet mit modernster Lösch- und Atemschutztechnik sind wir bestens vorbereitet.</p>
-                    </div>
-                    <div class="card">
-                        <span class="icon">🚗</span>
-                        <h3>Technische Hilfeleistung</h3>
-                        <p>Rettung von Personen aus Unfallfahrzeugen, Beseitigung von Sturmschäden, Unterstützung bei technischen Notlagen und andere komplexe technische Einsätze.</p>
-                    </div>
-                    <div class="card">
-                        <span class="icon">👩‍🚒</span>
-                        <h3>Brandschutzerziehung & Jugendarbeit</h3>
-                        <p>Von der Brandschutzerziehung im Kindergarten bis zur Jugendfeuerwehr – wir begeistern den Nachwuchs für das Ehrenamt und bilden die Einsatzkräfte von morgen aus.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="deployments" class="section">
-            <div class="container">
-                <h2 class="section-title">Einsatzarchiv</h2>
-                <div class="deployment-stats" id="deploymentStats"></div>
-                <p class="deployment-note">Wir dokumentieren hier unsere Einsätze – so schnell es uns neben dem Einsatzdienst möglich ist.</p>
-                <ul class="deployment-list">
-	                <li>
-                        <strong>19.09.2026:</strong> Autounfall Münchberg
-                        <span style="font-size: 0.9em; color: #7f8c8d;">🚨🚗</span>
-                    </li>
-                    <li>
-                        <strong>25.07.2026:</strong> Autounfall mit Ölspur (zwischen Reuthlas und Münchberg)
-                        <span style="font-size: 0.9em; color: #7f8c8d;">🚨🚗</span>
-                    </li>
-                    <li>
-                        <strong>05.05.2026:</strong> <a href="#" class="open-5mai26-modal">Bewohntes Haus/Scheunenbrand mit Gasflaschen (Weißlenreuth)</a>
-                        <span style="font-size: 0.9em; color: #7f8c8d;">🚨🔥</span>
-                    </li>
-                    <li>
-                        <strong>13.02.2026:</strong> BMA - Brandmeldeanlage FEHLALARM!!! (Hofer Straße, Konradsreuth)
-                        <span style="font-size: 0.9em; color: #7f8c8d;">🚨🚗</span>
-                    </li>
-                    <li>
-                        <strong>14.04.2025:</strong> Kuhstallbrand (Almbranz)
-                        <span style="font-size: 0.9em; color: #7f8c8d;">🐄🏠</span>
-                    </li>
-                    <li>
-                        <strong>05.04.2025:</strong> Verkehrsunfall (Helmbrechtser Straße, Ahornberg)
-                        <span style="font-size: 0.9em; color: #7f8c8d;">🚨🚗</span>
-                    </li>
-                    <li>
-                        <strong>20.03.2025:</strong> Brand Scheune/Stall/Fahrzeug (Kirchgasse, Ahornberg)
-                        <span style="font-size: 0.9em; color: #7f8c8d;">🐄🏠</span>
-                    </li>
-                    <li>
-                        <strong>08.03.2025:</strong> BMA - Brandmeldeanlage (Am Wiesengrund, Konradsreuth)
-                        <span style="font-size: 0.9em; color: #7f8c8d;">🔥🚨</span>
-                    </li>
-                    <li>
-                        <strong>06.02.2025:</strong> Verkehrsunfall (Helmbrechts,Ahornberg,Meierhof)
-                        <span style="font-size: 0.9em; color: #7f8c8d;">🚨🚗</span>
-                    </li>
-                    <li>
-                        <strong>25.01.2025:</strong> Brandgeruch in Mehrfamilienhaus (Am Lustgarten, Konradsreuth)
-                        <span style="font-size: 0.9em; color: #7f8c8d;">🔥🚨</span>
-                    </li>
-                    <li>
-                        <strong>14.01.2025:</strong> Verkehrsunfall (Hofer Straße)
-                        <span style="font-size: 0.9em; color: #7f8c8d;">🚨🚗</span>
-                    </li>
-                    <li>
-                        <strong>14.01.2025:</strong> Verkehrsunfall (Rothenmühle)
-                        <span style="font-size: 0.9em; color: #7f8c8d;">🚨🚗</span>
-                    </li>
-                    <li>
-                        <strong>12.01.2025:</strong> Baumbrand (Am Kirchberg)
-                        <span style="font-size: 0.9em; color: #7f8c8d;">🚨🔥</span>
-                    </li>
+                <p>Ahornberg ist ein kleiner Ort auf 673 Metern zwischen Fichtelgebirge und Frankenwald. Was hier z&auml;hlt, ist Nachbarschaft &ndash; und die h&ouml;rt nicht beim eigenen Gartentor auf. Deshalb sind wir da, wenn es brennt, wenn jemand eingeklemmt ist oder wenn der Sturm den Weg blockiert.</p>
+                <p>Wir sind Teil der gemeindlichen Feuerwehr Konradsreuth und r&uuml;cken gemeinsam mit den Feuerwehren der Umgebung aus. Unsere Aktiven tun das freiwillig, nach Feierabend, in der Nacht und am Wochenende.</p>
+                <ul class="fact-list">
+                    <li><span class="k">Standort</span><span>Feuerwehrhaus in der Kirchgasse, Ahornberg</span></li>
+                    <li><span class="k">Gemeinde</span><span>Konradsreuth, Landkreis Hof (Oberfranken)</span></li>
+                    <li><span class="k">H&ouml;he</span><span>673 m &uuml;. NN</span></li>
+                    <li><span class="k">Kommandant</span><span>Sebastian Gro&szlig;mann</span></li>
+                    <li><span class="k">Alarmierung</span><span>&uuml;ber die Integrierte Leitstelle Hochfranken</span></li>
                 </ul>
+                <p style="margin-top:26px"><a class="btn btn--line" href="ueber-uns.html">Mehr &uuml;ber die Feuerwehr</a></p>
             </div>
-        </section>
+            <div class="split-media">
+                <img src="pics/feuerwehrhaus.webp" alt="Feuerwehrhaus Ahornberg in der Kirchgasse" loading="lazy">
+            </div>
+        </div>
+    </section>
 
+    <section class="section section--paper2" id="aufgaben">
+        <div class="wrap">
+            <div class="section-head">
+                <span class="eyebrow">02 &mdash; Aufgaben</span>
+                <h2>Wof&uuml;r wir alarmiert werden</h2>
+                <p>Von der brennenden Scheune bis zum umgest&uuml;rzten Baum: Die Aufgaben sind breit &ndash; und die Ausbildung dazu l&auml;uft das ganze Jahr.</p>
+            </div>
+            <div class="grid grid--3">
+                <article class="feature">
+                    <span class="feature-num">01 / Brand</span>
+                    <h3>Brandbek&auml;mpfung</h3>
+                    <p>L&ouml;schen, Menschen retten, Rauch eind&auml;mmen &ndash; vom Kleinbrand bis zum Gro&szlig;einsatz mit mehreren Feuerwehren und Atemschutz&uuml;berwachung.</p>
+                </article>
+                <article class="feature">
+                    <span class="feature-num">02 / THL</span>
+                    <h3>Technische Hilfe</h3>
+                    <p>Verkehrsunf&auml;lle, eingeklemmte Personen, &Ouml;lspuren, Sturmsch&auml;den und Absicherungen &ndash; immer dann, wenn Technik und Ruhe gefragt sind.</p>
+                </article>
+                <article class="feature">
+                    <span class="feature-num">03 / Nachwuchs</span>
+                    <h3>Jugend &amp; Ausbildung</h3>
+                    <p>Jugendfeuerwehr, Brandschutzerziehung und &Uuml;bungsdienst: Wir bilden die Einsatzkr&auml;fte von morgen aus &ndash; und haben dabei auch Spa&szlig;.</p>
+                </article>
+            </div>
+        </div>
+    </section>
 
+    <section class="section" id="einsaetze">
+        <div class="wrap">
+            <div class="section-head section-head--row">
+                <div>
+                    <span class="eyebrow">03 &mdash; Einsatzarchiv</span>
+                    <h2>Zuletzt im Einsatz</h2>
+                    <p>Jeder Einsatz wird dokumentiert &ndash; so schnell es neben dem Dienstbetrieb geht. Das vollst&auml;ndige Archiv reicht zur&uuml;ck bis 2015.</p>
+                </div>
+                <a class="btn btn--line" href="einsaetze.html">Alle <span data-stat="total">93</span> Eins&auml;tze</a>
+            </div>
+            <div class="archive" id="latestEntries"></div>
+            <noscript><p class="noscript-note">F&uuml;r die Einsatzliste wird JavaScript ben&ouml;tigt. Das vollst&auml;ndige Archiv findest du auch direkt unter <a href="einsaetze.html">Eins&auml;tze</a>.</p></noscript>
+        </div>
+    </section>
 
-        <section id="service-plan" class="section">
-            <div class="container">
-                <h2 class="section-title">Unser Dienstplan</h2>
-                <div class="service-plan">
-                    <h3>Kommende Übungen und Termine</h3>
-                    <p class="table-scroll-hint">← Nach links/rechts wischen zum Scrollen →</p>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Datum</th>
-                                <th>Uhrzeit</th>
-                                <th>Übung / Termin</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>10.02.2026</td>
-                                <td>19:30</td>
-                                <td>Jahreshauptversammlung in der Floriansklause</td>
-                            </tr>
-                            <tr>
-                                <td>24.02.2026</td>
-                                <td>19:30</td>
-                                <td>Einsatzübung Konradsreuth</td>
-                            </tr>
-                            <tr>
-                                <td>10.03.2026</td>
-                                <td>19:30</td>
-                                <td>Übung am Kübelspritzenanhänger</td>
-                            </tr>
-                            <tr>
-                                <td>24.03.2026</td>
-                                <td>19:30</td>
-                                <td>Theoretische Schulung</td>
-                            </tr>
-                            <tr>
-                                <td>07.04.2026</td>
-                                <td>19:30</td>
-                                <td>Atemschutzübung Weißenreuth</td>
-                            </tr>
-                            <tr>
-                                <td>28.04.2026</td>
-                                <td>19:30</td>
-                                <td>Schlauchpflege</td>
-                            </tr>
-                            <tr>
-                                <td>12.05.2026</td>
-                                <td>19:30</td>
-                                <td>Einsatzübung Ahornberg</td>
-                            </tr>
-                            <tr>
-                                <td>26.05.2026</td>
-                                <td>19:30</td>
-                                <td>Hydraulisches Rettungsgerät</td>
-                            </tr>
-                            <tr>
-                                <td>09.06.2026</td>
-                                <td>19:30</td>
-                                <td>Technische Hilfeleistung</td>
-                            </tr>
-                            <tr>
-                                <td>23.06.2026</td>
-                                <td>19:30</td>
-                                <td>Atemschutzübung Almbranz</td>
-                            </tr>
-                            <tr>
-                                <td>07.07.2026</td>
-                                <td>19:30</td>
-                                <td>Waldbrandübung</td>
-                            </tr>
-                            <tr>
-                                <td>21.07.2026</td>
-                                <td>19:30</td>
-                                <td>Sommerübung mit Grillen</td>
-                            </tr>
-                            <tr>
-                                <td>28.07.2026</td>
-                                <td>19:30</td>
-                                <td><a href="#" class="open-drehleiter-modal">Drehleiterübung (Helmbrechts)</a></td>
-                            </tr>
-                            <tr>
-                                <td>15.09.2025</td>
-                                <td>19:30</td>
-                                <td>Personenrettung Weißenreuth (Übung)</td>
-                            </tr>
-                            <tr>
-                                <td>29.09.2025</td>
-                                <td>19:00</td>
-                                <td>Atemschutzübungsanlage (Übung)</td>
-                            </tr>
-                            <tr>
-                                <td>17.10.2025</td>
-                                <td>19:30</td>
-                                <td>Atemschutzübung Almbranz (Übung)</td>
-                            </tr>
-                            <tr>
-                                <td>03.11.2025</td>
-                                <td>19:30</td>
-                                <td><a href="#" class="open-funkuebung-modal">Funkübung Ahornberg (Übung)</a></td>
-                            </tr>
-                            <tr>
-                                <td>24.11.2025</td>
-                                <td>19:30</td>
-                                <td>Knoten und Stiche (Übung)</td>
-                            </tr>
-                            <tr>
-                                <td>15.12.2025</td>
-                                <td>19:30</td>
-                                <td>Feuerwehr im Winter (Übung)</td>
-                            </tr>
-                            <tr>
-                                <td>17.04.2026</td>
-                                <td>19:00</td>
-                                <td>Atemschutzübung mit Jugendfeuerwehr in Ahornberg</td>
-                            </tr>
-                            <tr>
-                                <td>27.06.2026</td>
-                                <td>14:00</td>
-                                <td>Leistungsprüfung</td>
-                            </tr>
-                        </tbody>
-                    </table>
+    <section class="emergency">
+        <div class="wrap">
+            <div>
+                <span class="emergency-label">Im Notfall z&auml;hlt jede Sekunde</span>
+                <h2>Notruf</h2>
+                <p class="emergency-note">Feuerwehr, Rettungsdienst und Notarzt &ndash; europaweit, kostenlos, rund um die Uhr.</p>
+            </div>
+            <div class="emergency-number" aria-hidden="true">112</div>
+        </div>
+    </section>
+
+    <section class="section section--white" id="galerie">
+        <div class="wrap">
+            <div class="section-head section-head--row">
+                <div>
+                    <span class="eyebrow">04 &mdash; Bilder</span>
+                    <h2>Aus dem Dienstalltag</h2>
+                    <p>&Uuml;bungen, Eins&auml;tze und das, was dazwischen passiert.</p>
+                </div>
+                <a class="btn btn--line" href="galerie.html">Zur Galerie</a>
+            </div>
+            <div class="gallery-grid">
+<button class="gallery-item" type="button" data-gallery="fahrzeug" data-index="0" aria-label="Löschgruppenfahrzeug"><img src="pics/feuerwehrauto.webp" alt="Löschgruppenfahrzeug" loading="lazy"><span class="gallery-caption">Löschgruppenfahrzeug</span></button>
+<button class="gallery-item" type="button" data-gallery="uebung" data-index="0" aria-label="Übungsbrand"><img src="pics/uebungsbrand.webp" alt="Übungsbrand" loading="lazy"><span class="gallery-caption">Übungsbrand</span></button>
+<button class="gallery-item" type="button" data-gallery="haus" data-index="0" aria-label="Feuerwehrhaus"><img src="pics/feuerwehrhaus.webp" alt="Feuerwehrhaus" loading="lazy"><span class="gallery-caption">Feuerwehrhaus</span></button>
+<button class="gallery-item" type="button" data-gallery="uebung" data-index="1" aria-label="Kameradschaft"><img src="pics/gemeinschaft.webp" alt="Kameradschaft" loading="lazy"><span class="gallery-caption">Kameradschaft</span></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="mitmachen">
+        <div class="wrap">
+            <div class="cta-band">
+                <div>
+                    <span class="eyebrow">05 &mdash; Mitmachen</span>
+                    <h2>Nicht zuschauen. Mitanpacken.</h2>
+                    <p>Bei den Aktiven reicht ein Besuch bei einer &Uuml;bung zum Kennenlernen. In der Jugendfeuerwehr geht das nur als Mitglied &ndash; daf&uuml;r bitte vorher bei uns melden und die Anmeldung mit den Eltern kl&auml;ren.</p>
+                </div>
+                <a class="btn btn--red" href="kontakt.html">Kontakt aufnehmen</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section--paper2" id="wetter">
+        <div class="wrap split">
+            <div>
+                <div class="section-head">
+                    <span class="eyebrow">06 &mdash; Vor der Haust&uuml;r</span>
+                    <h2>Wetter in Ahornberg</h2>
+                    <p>Bei Sturm, Eisregen und Trockenheit sind wir ohnehin unterwegs. Die Live-Werte kommen direkt von der Wetterstation &uuml;ber open-meteo.com.</p>
+                </div>
+                <div class="weather" id="weather">
+                    <div><div class="weather-desc">Wetterdaten werden geladen &hellip;</div></div>
                 </div>
             </div>
-        </section>
-
-        <section id="youth-schedule" class="section">
-            <div class="container">
-                <h2 class="section-title">Jugendfeuerwehr Ahornberg</h2>
-                <div class="youth-schedule">
-                    <h3>Termine Januar - Dezember 2026</h3>
-
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Datum</th>
-                                <th>Uhrzeit</th>
-                                <th>Übung / Termin</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Sa, 10.01.</td>
-                                <td>19:30 Uhr</td>
-                                <td>Jahreshauptversammlung in der Floriansklause</td>
-                            </tr>
-                            <tr>
-                                <td>So, 18.01.</td>
-                                <td>10:00 Uhr</td>
-                                <td>Jugend-Übung in Ahornberg</td>
-                            </tr>
-                            <tr>
-                                <td>Do, 19.02.</td>
-                                <td>18:30 Uhr</td>
-                                <td>Jugend-Übung in Ahornberg</td>
-                            </tr>
-                            <tr>
-                                <td>Do, 05.03.</td>
-                                <td>18:30 Uhr</td>
-                                <td>Jugend-Übung Erste Hilfe / Rettungsdienst</td>
-                            </tr>
-                            <tr>
-                                <td>Do, 19.03.</td>
-                                <td>18:30 Uhr</td>
-                                <td>Jugend-Übung in Ahornberg</td>
-                            </tr>
-                            <tr>
-                                <td>Do, 02.04.</td>
-                                <td>18:30 Uhr</td>
-                                <td><a href="#" class="open-fahrzeugkunde-modal">Jugend-Übung in Ahornberg / Fahrzeugkunde</a></td>
-                            </tr>
-                            <tr>
-                                <td>Do, 17.04.</td>
-                                <td>18:30 Uhr</td>
-                                <td>Atemschutzübung mit Jugendfeuerwehr in Ahornberg</td>
-                            </tr>
-	                            <tr>
-                                <td>Do, 23.05.</td>
-                                <td>13:00 Uhr</td>
-                                <td>24h Tag mit Jugendfeuerwehr Almbranz</td>
-                            </tr>
-                            <tr>
-                                <td>Do, 11.06.</td>
-                                <td>18:00 Uhr</td>
-                                <td>Jugend-Übung in Ahornberg</td>
-                            </tr>
-                            <tr>
-                                <td>So, 14.06.</td>
-                                <td>10:00 Uhr</td>
-                                <td>Jugend-Übung in Ahornberg</td>
-                            </tr>
-                            <tr>
-                                <td>So, 21.06.</td>
-                                <td>10:00 Uhr</td>
-                                <td>Jugend-Übung in Ahornberg</td>
-                            </tr>
-                            <tr>
-                                <td>Mo, 22.06.</td>
-                                <td>18:00 Uhr</td>
-                                <td>Jugend-Übung in Ahornberg</td>
-                            </tr>
-                            <tr>
-                                <td>So, 26.06.</td>
-                                <td>18:00 Uhr</td>
-                                <td>Jugend-Übung in Ahornberg</td>
-                            </tr>
-                            <tr>
-                                <td>Sa, 27.06.</td>
-                                <td>08:00 Uhr</td>
-                                <td>Leistungsprüfung</td>
-                            </tr>
-                            <tr>
-                                <td>Do, 09.07.</td>
-                                <td>18:00 Uhr</td>
-                                <td>Jugend-Übung in Ahornberg (Feuerlöscher)</td>
-                            </tr>
-                            <tr>
-                                <td>So, 16.08.</td>
-                                <td>14:00 Uhr</td>
-                                <td><a href="#" class="open-sommerevent-modal">Sommer-Event am Feuerwehrhaus</a></td>
-                            </tr>
-                            <tr>
-                                <td>Do, 03.09.</td>
-                                <td>18:00 Uhr</td>
-                                <td>Jugend-Übung in Ahornberg</td>
-                            </tr>
-                            <tr>
-                                <td>Sa, 12.09.</td>
-                                <td>Info folgt</td>
-                                <td>Schwarzenbacher Ausdauertage</td>
-                            </tr>
-                            <tr>
-                                <td>Sa, 26.09.</td>
-                                <td>17:00 Uhr</td>
-                                <td>Lange Nacht der Feuerwehr in Konradsreuth</td>
-                            </tr>
-                            <tr>
-                                <td>Fr, 16.10.</td>
-                                <td>19:30 Uhr</td>
-                                <td>Begleitung der Atemschutzübung</td>
-                            </tr>
-                            <tr>
-                                <td>Do, 29.10.</td>
-                                <td>18:00 Uhr</td>
-                                <td>Jugend-Übung in Ahornberg</td>
-                            </tr>
-                            <tr>
-                                <td>Do, 12.11.</td>
-                                <td>18:00 Uhr</td>
-                                <td>Jugend-Übung in Ahornberg</td>
-                            </tr>
-                            <tr>
-                                <td>Do, 03.12.</td>
-                                <td>18:00 Uhr</td>
-                                <td>Jugend-Übung in Ahornberg</td>
-                            </tr>
-                            <tr>
-                                <td>Mo, 28.12.</td>
-                                <td>15:00 Uhr</td>
-                                <td>Weihnachtsfeier</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+            <div class="split-media">
+                <img src="pics/feuerwehrauto.webp" alt="L&ouml;schgruppenfahrzeug der Feuerwehr Ahornberg" loading="lazy">
             </div>
-        </section>
+        </div>
+    </section>
 
-        <section id="gallery" class="gallery-section">
-            <div class="container">
-                <h2 class="section-title">Unsere Feuerwehr in Bildern</h2>
-                <div class="gallery-grid">
-                    <div class="gallery-item">
-                        <img src="pics/feuerwehrauto.webp" alt="Feuerwehrauto" style="width: 100%; height: 100%; object-fit: cover;">
-                        <div class="gallery-overlay">
-                            <h3>Löschfahrzeug</h3>
-                            <p>Unser modernes Löschgruppenfahrzeug bei einem Übungseinsatz</p>
-                        </div>
-                    </div>
-                    <div class="gallery-item">
-                        <img src="pics/übungsbrand.webp" alt="Übungsbrand" style="width: 100%; height: 100%; object-fit: cover;">
-                        <div class="gallery-overlay">
-                            <h3>Übungsbrand</h3>
-                            <p>Realitätsnahe Übungen für den Ernstfall</p>
-                        </div>
-                    </div>
-                    <div class="gallery-item">
-                        <img src="pics/feuerwehrhaus.webp" alt="Feuerwehrhaus" style="width: 100%; height: 100%; object-fit: cover;">
-                        <div class="gallery-overlay">
-                            <h3>Feuerwehrhaus</h3>
-                            <p>Unser Feuerwehrhaus in der Kirchgasse</p>
-                        </div>
-                    </div>
-                    <div class="gallery-item">
-                        <img src="pics/gemeinschaft.webp" alt="Gemeinschaft" style="width: 100%; height: 100%; object-fit: cover;">
-                        <div class="gallery-overlay">
-                            <h3>Gemeinschaft</h3>
-                            <p>Zusammenhalt und Kameradschaft in der Feuerwehr</p>
-                        </div>
-                    </div>
-                    <div class="gallery-item">
-                        <img src="pics/funkübung/1.webp" alt="Funkübung 1" style="width: 100%; height: 100%; object-fit: cover;">
-                        <div class="gallery-overlay">
-                            <h3>Funkübung</h3>
-                            <p>Training der Kommunikation im Einsatz</p>
-                        </div>
-                    </div>
-                    <div class="gallery-item">
-                        <img src="pics/funkübung/2.webp" alt="Funkübung 2" style="width: 100%; height: 100%; object-fit: cover;">
-                        <div class="gallery-overlay">
-                            <h3>Funkübung</h3>
-                            <p>Professionelle Funkausbildung unserer Kameraden</p>
-                        </div>
-                    </div>
-                    <a href="#" class="gallery-item gallery-item-link open-sommerevent-modal" aria-label="Sommer-Event 16.08.2026">
-                        <img src="pics/16august26/Screenshot_1.webp" alt="Sommer-Event 16.08.2026" style="width: 100%; height: 100%; object-fit: cover;">
-                        <div class="gallery-overlay">
-                            <h3>Sommer-Event 2026</h3>
-                            <p>Gemeinsamer Tag am Feuerwehrhaus – klick für alle Bilder</p>
-                        </div>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div>
+                    <a class="footer-brand" href="index.html">
+                        <img class="footer-mark" src="assets/img/logo.svg" alt="" width="30" height="35">
+                        <span>
+                            <strong>FF Ahornberg</strong>
+                            <small>Freiwillige Feuerwehr seit Generationen</small>
+                        </span>
                     </a>
+                    <p class="footer-about">Ehrenamtlich im Einsatz f&uuml;r Ahornberg und die Gemeinde Konradsreuth &ndash; zwischen Fichtelgebirge und Frankenwald.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Seiten</h4>
+                    <ul>
+                        <li><a href="einsaetze.html">Einsatzarchiv</a></li>
+                        <li><a href="dienstplan.html">Dienstplan</a></li>
+                        <li><a href="dienstplan.html#jugend">Jugendfeuerwehr</a></li>
+                        <li><a href="galerie.html">Galerie</a></li>
+                        <li><a href="ueber-uns.html">&Uuml;ber uns</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Kontakt</h4>
+                    <ul>
+                        <li><a href="mailto:admin@ffw-ahornberg.de">admin@ffw-ahornberg.de</a></li>
+                        <li><a href="https://www.facebook.com/ffahornberg" target="_blank" rel="noopener">Facebook</a></li>
+                        <li><a href="https://www.instagram.com/ffw_ahornberg" target="_blank" rel="noopener">Instagram</a></li>
+                    </ul>
                 </div>
             </div>
-        </section>
-
-        <section id="impressum" class="section">
-            <div class="container">
-                <h2 class="section-title">Impressum & Datenschutz</h2>
-
-                <div class="datenschutz-box">
-                    <h3>Datenschutzerklärung</h3>
-
-                    <div class="inner-info-box">
-                        <h4>Verantwortlich für diese Website</h4>
-                        <div class="contact-item">
-                            <span>👨‍💻</span>
-                            <div>
-                                <strong>Verantwortlich für diese Website:</strong><br>
-                                Thomas Popp<br>
-                                Kirchgasse 3<br>
-                                95176 Konradsreuth
-                            </div>
-                        </div>
-
-                        <div class="contact-item">
-                            <span>📧</span>
-                            <div>
-                                <strong>Kontakt:</strong><br>
-                                E-Mail: <a href="mailto:admin@ffw-ahornberg.de">admin@ffw-ahornberg.de</a><br>
-                                Website: <a href="https://www.ffw-ahornberg.de" target="_blank">www.ffw-ahornberg.de</a><br>
-                                <strong>Telefon Seitenbetreiber:</strong><br>
-                                +4915227889249
-                            </div>
-                        </div>
-                    </div>
-                    <p><strong>1. Inhalt des Onlineangebotes</strong></p>
-                    <p>
-                        Der Autor übernimmt keinerlei Gewähr für die Aktualität, Korrektheit, Vollständigkeit oder Qualität der bereitgestellten Informationen.
-                        Haftungsansprüche gegen den Autor, die durch die Nutzung oder Nichtnutzung der bereitgestellten Informationen verursacht wurden, sind grundsätzlich ausgeschlossen,
-                        sofern seitens des Autors kein nachweislich vorsätzliches oder grob fahrlässiges Verschulden vorliegt.
-                        Alle Angebote sind freibleibend und unverbindlich. Der Autor behält sich ausdrücklich vor, Teile der Seiten oder das gesamte Angebot ohne Ankündigung zu verändern, zu ergänzen, zu löschen oder die Veröffentlichung zeitweise oder endgültig einzustellen.
-                    </p>
-
-                    <p><strong>2. Verweise und Links</strong></p>
-                    <p>
-                        Bei direkten oder indirekten Verweisen auf fremde Webseiten ("Hyperlinks"), die außerhalb des Verantwortungsbereiches des Autors liegen,
-                        würde eine Haftungsverpflichtung ausschließlich in dem Fall in Kraft treten, in dem der Autor von den Inhalten Kenntnis hat und es ihm technisch möglich und zumutbar wäre,
-                        die Nutzung im Falle rechtswidriger Inhalte zu verhindern.
-                        Der Autor erklärt hiermit ausdrücklich, dass zum Zeitpunkt der Linksetzung keine illegalen Inhalte auf den zu verlinkenden Seiten erkennbar waren.
-                        Auf die aktuelle und zukünftige Gestaltung, die Inhalte oder die Urheberschaft der verlinkten/verknüpften Seiten hat der Autor keinerlei Einfluss.
-                    </p>
-
-                    <p><strong>3. Urheber- und Kennzeichenrecht</strong></p>
-                    <p>
-                        Der Autor ist bestrebt, in allen Publikationen die Urheberrechte der verwendeten Bilder, Grafiken, Tondokumente, Videosequenzen und Texte zu beachten,
-                        von ihm selbst erstellte Bilder, Grafiken, Tondokumente, Videosequenzen und Texte zu nutzen oder auf lizenzfreie Grafiken, Tondokumente, Videosequenzen und Texte zurückzugreifen.
-                        Alle innerhalb des Internetangebotes genannten und ggf. durch Dritte geschützte Marken und Warenzeichen unterliegen uneingeschränkt den Bestimmungen des jeweils gültigen Kennzeichenrechts und den Besitzrechten der jeweiligen eingetragenen Eigentümer.
-                    </p>
-
-                    <p><strong>4. Datenschutz</strong></p>
-                    <p>
-                        Sofern innerhalb des Internetangebotes die Möglichkeit zur Eingabe persönlicher oder geschäftlicher Daten (E-Mail-Adressen, Namen, Anschriften) besteht, erfolgt die Preisgabe dieser Daten freiwillig.
-                        Die Inanspruchnahme und Bezahlung aller angebotenen Dienste ist auch ohne Angabe persönlicher Daten oder unter Angabe anonymisierter Daten oder eines Pseudonyms gestattet.
-                    </p>
-
-                    <p><strong>5. Rechtswirksamkeit dieses Haftungsausschlusses</strong></p>
-                    <p>
-                        Dieser Haftungsausschluss ist als Teil des Internetangebotes zu betrachten, von dem aus auf diese Seite verwiesen wurde. Sofern Teile oder einzelne Formulierungen dieses Textes der geltenden Rechtslage nicht, nicht mehr oder nicht vollständig entsprechen sollten, bleiben die übrigen Teile des Dokuments in ihrem Inhalt und ihrer Gültigkeit davon unberührt.
-                    </p>
-                </div>
+            <div class="footer-bottom">
+                <span>&copy; <span data-year>2026</span> Freiwillige Feuerwehr Ahornberg e.V.</span>
+                <span><a href="impressum.html">Impressum &amp; Datenschutz</a></span>
             </div>
-        </section>
-
-        <section class="social-media section">
-            <div class="container">
-                <h3>Folgen Sie uns:</h3>
-                <a href="https://www.facebook.com/ffahornberg" target="_blank" class="social-link facebook" aria-label="Facebook">📘</a>
-                <a href="https://www.instagram.com/ffw_ahornberg?utm_source=ffw-ahornberg.de" target="_blank" class="social-link instagram" aria-label="Instagram">📸</a>
-            </div>
-        </section>
-
-    </main>
-
-    <footer>
-        <div class="container">
-            <div class="footer-links">
-                <a href="#impressum">Impressum</a>
-            </div>
-            <p>&copy; <span id="year">2026</span> Freiwillige Feuerwehr Ahornberg e.V. • Alle Rechte vorbehalten</p>
         </div>
     </footer>
-    <div id="5mai26Modal" class="modal">
-        <div class="modal-content">
-            <span class="close-button" data-modal="5mai26Modal">&times;</span>
-            <h2>Scheunenbrand Weißlenreuth - Bilder</h2>
-            <div class="modal-gallery-grid" id="5mai26Gallery"></div>
-        </div>
-    </div>
-    <div id="fahrzeugkundeModal" class="modal">
-        <div class="modal-content">
-            <span class="close-button" data-modal="fahrzeugkundeModal">&times;</span>
-            <h2>Jugend-Übung Fahrzeugkunde - Bilder</h2>
-            <div class="modal-gallery-grid" id="fahrzeugkundeGallery">
-            </div>
-        </div>
-    </div>
 
-    <div id="imageModal" class="modal">
-        <div class="modal-content">
-            <span class="close-button" data-modal="imageModal">&times;</span>
-            <h2>Drehleiterübung (Helmbrechts) - Bilder</h2>
-            <div class="modal-gallery-grid" id="drehleiterGallery">
-            </div>
-        </div>
-    </div>
+    <button class="scroll-top" id="scrollTopBtn" type="button" aria-label="Nach oben scrollen">&uarr;</button>
 
-    <div id="funkuebungModal" class="modal">
-        <div class="modal-content">
-            <span class="close-button" data-modal="funkuebungModal">&times;</span>
-            <h2>Funkübung Ahornberg - Bilder</h2>
-            <div class="modal-gallery-grid" id="funkuebungGallery">
-            </div>
-        </div>
-    </div>
-
-    <div id="sommereventModal" class="modal">
-        <div class="modal-content">
-            <span class="close-button" data-modal="sommereventModal">&times;</span>
-            <h2>Sommer-Event 16.08.2026 - Bilder</h2>
-            <div class="modal-gallery-grid" id="sommereventGallery">
-            </div>
-        </div>
-    </div>
-
-    <!-- Lightbox: zeigt Bilder in Original-Auflösung, unbeschnitten -->
-    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Bildansicht">
-        <span class="lightbox-close" aria-label="Schließen">&times;</span>
-        <img class="lightbox-image" src="" alt="">
-        <div class="lightbox-caption"></div>
-    </div>
-
-    <!-- Scroll-to-top Button -->
-    <button class="scroll-top" id="scrollTopBtn" aria-label="Nach oben scrollen">↑</button>
-
-    <!-- Leichtgewichtiger Datenschutz-Hinweis -->
     <div class="privacy-banner" id="privacyBanner" role="dialog" aria-label="Datenschutz-Hinweis">
-        <p>🔒 Diese Website verwendet technisch notwendige Funktionen (z.&nbsp;B. eine Wetter-Anzeige über einen externen Dienst). Mit einem Klick auf „OK“ bestätigst du, dass du die <a href="#impressum">Datenschutzhinweise</a> zur Kenntnis genommen hast.</p>
+        <p>F&uuml;r die Wetteranzeige ruft diese Seite Daten von open-meteo.com ab. Dabei wird deine IP-Adresse an diesen Dienst &uuml;bertragen. Mehr dazu im <a href="impressum.html">Datenschutzhinweis</a>.</p>
         <div class="privacy-buttons">
-            <button class="privacy-accept" id="privacyAccept">OK, verstanden</button>
-            <button class="privacy-info" onclick="location.hash='#impressum'">Mehr erfahren</button>
+            <button class="privacy-accept" id="privacyAccept" type="button">OK, verstanden</button>
+            <a class="privacy-info" href="impressum.html">Mehr erfahren</a>
         </div>
     </div>
 
-    <script src="js/main.js"></script>
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Bildansicht" aria-hidden="true">
+        <button class="lightbox-close" type="button" data-lightbox-close aria-label="Schlie&szlig;en">&times;</button>
+        <button class="lightbox-nav prev" type="button" data-lightbox-prev aria-label="Vorheriges Bild">&lsaquo;</button>
+        <img src="" alt="">
+        <button class="lightbox-nav next" type="button" data-lightbox-next aria-label="N&auml;chstes Bild">&rsaquo;</button>
+        <div class="lightbox-bar">
+            <span data-lightbox-caption></span>
+            <span data-lightbox-counter></span>
+        </div>
+    </div>
+
+    <script src="assets/js/site.js"></script>
+    <script src="assets/js/einsaetze-data.js"></script>
+    <script src="assets/js/archive.js"></script>
 </body>
 </html>
