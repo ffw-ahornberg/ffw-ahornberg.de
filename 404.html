@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Seite nicht gefunden – Freiwillige Feuerwehr Ahornberg</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#12100e">
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <link rel="preload" href="/assets/fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="/">
+                <img class="brand-mark" src="/assets/img/logo.svg" alt="" width="26" height="30">
+                <span class="brand-text">
+                    <span class="brand-name">FF Ahornberg</span>
+                    <span class="brand-sub">Retten &middot; L&ouml;schen &middot; Bergen &middot; Sch&uuml;tzen</span>
+                </span>
+            </a>
+            <nav class="nav" aria-label="Hauptnavigation">
+                <a href="/">Start</a>
+                <a href="/einsaetze/">Einsätze</a>
+                <a href="/dienstplan/">Dienstplan</a>
+                <a href="/galerie/">Galerie</a>
+                <a href="/ueber-uns/">Über uns</a>
+                <a href="/kontakt/">Kontakt</a>
+            </nav>
+            <button class="menu-toggle" type="button" aria-label="Men&uuml; &ouml;ffnen" aria-expanded="false" aria-controls="mobileNav">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
+        <a href="/"><small>01</small>Start</a>
+        <a href="/einsaetze/"><small>02</small>Einsätze</a>
+        <a href="/dienstplan/"><small>03</small>Dienstplan</a>
+        <a href="/galerie/"><small>04</small>Galerie</a>
+        <a href="/ueber-uns/"><small>05</small>Über uns</a>
+        <a href="/kontakt/"><small>06</small>Kontakt</a>
+        <a href="/dienstplan/#jugend"><small>07</small>Jugendfeuerwehr</a>
+        <a href="/impressum/"><small>08</small>Impressum</a>
+    </nav>
+
+    <main id="main">
+        <header class="page-head">
+            <div class="wrap">
+                <p class="breadcrumb"><a href="/">Start</a> <span>/</span> <span>Nicht gefunden</span></p>
+                <span class="eyebrow">Fehler 404</span>
+                <h1>Diese Seite gibt es nicht</h1>
+                <p class="page-lead">Vielleicht ist der Link veraltet oder die Adresse hat sich einen Tippfehler eingefangen. Diese Seiten sind auf jeden Fall da:</p>
+            </div>
+        </header>
+
+        <section class="section">
+            <div class="wrap">
+                <div class="grid grid--3">
+                    <a class="feature" href="/einsaetze/">
+                        <h3>Einsatzarchiv</h3>
+                        <p>Alle Eins&auml;tze seit 2015, durchsuchbar nach Jahr, Art und Stichwort.</p>
+                    </a>
+                    <a class="feature" href="/dienstplan/">
+                        <h3>Dienstplan</h3>
+                        <p>Termine, &Uuml;bungen und die Jugendfeuerwehr auf einen Blick.</p>
+                    </a>
+                    <a class="feature" href="/galerie/">
+                        <h3>Galerie</h3>
+                        <p>Mannschaft, Fahrzeug, Feuerwehrhaus und gro&szlig;e &Uuml;bungen in Bildern.</p>
+                    </a>
+                    <a class="feature" href="/kontakt/">
+                        <h3>Kontakt</h3>
+                        <p>Anfahrt, Ansprechpartner und der direkte Draht zur Wehr.</p>
+                    </a>
+                </div>
+                <p class="section-head"><a class="btn btn--red" href="/">Zur Startseite</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-bottom">
+                <span>&copy; <span data-year>2026</span> Freiwillige Feuerwehr Ahornberg e.V.</span>
+                <span><a href="/impressum/">Impressum &amp; Datenschutz</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var oldUrls = {
+                '/einsaetze.html': '/einsaetze/',
+                '/dienstplan.html': '/dienstplan/',
+                '/galerie.html': '/galerie/',
+                '/ueber-uns.html': '/ueber-uns/',
+                '/kontakt.html': '/kontakt/',
+                '/impressum.html': '/impressum/',
+                '/index.html': '/'
+            };
+
+            var requestedPath = window.location.pathname.replace(/\/+$/, '');
+            var target = oldUrls[requestedPath] || oldUrls[requestedPath + '.html'];
+
+            if (target) window.location.replace(target + window.location.hash);
+        })();
+    </script>
+    <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

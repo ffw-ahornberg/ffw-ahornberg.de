@@ -1,229 +1,234 @@
-/* =========================================================
-   Einsatzarchiv – Darstellung, Filter und Seiten
-   ========================================================= */
 (function () {
     'use strict';
 
     if (typeof EINSAETZE === 'undefined') return;
 
-    var PER_PAGE = 5;
-    var TYP_LABEL = { brand: 'Brand', thl: 'Technische Hilfe', bma: 'BMA / Fehlalarm', sonstig: 'Sonstiges' };
+    var ENTRIES_PER_PAGE = 5;
+    var TYPE_LABELS = {
+        brand: 'Brand',
+        thl: 'Technische Hilfe',
+        bma: 'BMA / Fehlalarm',
+        sonstig: 'Sonstiges'
+    };
 
-    var entries = EINSAETZE.map(function (row, index) {
+    var missions = EINSAETZE.map(function (row, index) {
         return {
             id: index,
-            iso: row[0],
+            date: row[0],
             time: row[1] || '',
-            nr: row[2] || '–',
-            typ: row[3] || 'sonstig',
+            number: row[2] || '–',
+            type: row[3] || 'sonstig',
             title: row[4] || 'Einsatz',
-            detail: row[5] || '',
+            place: row[5] || '',
             source: row[6] || '',
             gallery: row[7] || '',
             year: row[0].slice(0, 4)
         };
     });
 
-    function dateParts(iso) {
-        var parts = iso.split('-');
+    function splitDate(isoDate) {
+        var parts = isoDate.split('-');
         return { day: parts[2] + '.' + parts[1] + '.', year: parts[0] };
     }
 
     function escapeHtml(value) {
-        return String(value).replace(/[&<>"']/g, function (char) {
-            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char];
+        return String(value).replace(/[&<>"']/g, function (character) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character];
         });
     }
 
-    function entryHtml(entry) {
-        var d = dateParts(entry.iso);
-        var meta = d.year + (entry.time ? ' &middot; ' + escapeHtml(entry.time) : '');
-        var gallery = entry.gallery
-            ? '<a class="entry-link" href="#bilder" data-gallery="' + entry.gallery + '" data-index="0">Bilder ansehen</a>'
+    function renderMission(mission) {
+        var date = splitDate(mission.date);
+        var dateMeta = date.year + (mission.time ? ' &middot; ' + escapeHtml(mission.time) : '');
+        var galleryLink = mission.gallery
+            ? '<a class="entry-link" href="#bilder" data-gallery="' + mission.gallery + '" data-index="0">Bilder ansehen</a>'
             : '';
-        return '' +
-            '<article class="entry" data-typ="' + entry.typ + '">' +
-            '<div class="entry-date"><span class="d">' + d.day + '</span><span class="my">' + meta + '</span></div>' +
+
+        return '<article class="entry" data-typ="' + mission.type + '">' +
+            '<div class="entry-date">' +
+            '<span class="d">' + date.day + '</span>' +
+            '<span class="my">' + dateMeta + '</span>' +
+            '</div>' +
             '<div class="entry-body">' +
-            '<h3 class="entry-title">' + escapeHtml(entry.title) + '</h3>' +
-            (entry.detail ? '<p class="entry-detail">' + escapeHtml(entry.detail) + '</p>' : '') +
+            '<h3 class="entry-title">' + escapeHtml(mission.title) + '</h3>' +
+            (mission.place ? '<p class="entry-detail">' + escapeHtml(mission.place) + '</p>' : '') +
             '<div class="entry-tags">' +
-            '<span class="tag" data-typ="' + entry.typ + '">' + TYP_LABEL[entry.typ] + '</span>' +
+            '<span class="tag" data-typ="' + mission.type + '">' + TYPE_LABELS[mission.type] + '</span>' +
             '</div>' +
             '</div>' +
             '<div class="entry-side">' +
-            (entry.nr !== '–' ? '<span class="entry-nr">Nr. ' + escapeHtml(entry.nr) + '</span>' : '') +
-            '<span>Quelle: ' + escapeHtml(entry.source) + '</span>' +
-            gallery +
+            (mission.number !== '–' ? '<span class="entry-nr">Nr. ' + escapeHtml(mission.number) + '</span>' : '') +
+            '<span>Quelle: ' + escapeHtml(mission.source) + '</span>' +
+            galleryLink +
             '</div>' +
             '</article>';
     }
 
-    /* ---------- Startseite: Kennzahlen + letzte Einsätze ---------- */
-    var totalEls = document.querySelectorAll('[data-stat="total"]');
-    if (totalEls.length) {
-        var years = entries.map(function (entry) { return entry.year; }).sort();
-        var stats = {
-            total: String(entries.length),
-            range: years[0] + '–' + years[years.length - 1],
-            brand: String(entries.filter(function (e) { return e.typ === 'brand'; }).length),
-            thl: String(entries.filter(function (e) { return e.typ === 'thl'; }).length)
+    if (document.querySelectorAll('[data-stat="total"]').length) {
+        var sortedYears = missions.map(function (mission) { return mission.year; }).sort();
+        var statistics = {
+            total: String(missions.length),
+            range: sortedYears[0] + '–' + sortedYears[sortedYears.length - 1],
+            brand: String(missions.filter(function (mission) { return mission.type === 'brand'; }).length),
+            thl: String(missions.filter(function (mission) { return mission.type === 'thl'; }).length)
         };
-        Object.keys(stats).forEach(function (key) {
-            document.querySelectorAll('[data-stat="' + key + '"]').forEach(function (el) {
-                el.textContent = stats[key];
+
+        Object.keys(statistics).forEach(function (key) {
+            document.querySelectorAll('[data-stat="' + key + '"]').forEach(function (element) {
+                element.textContent = statistics[key];
             });
         });
     }
 
-    var latestEl = document.getElementById('latestEntries');
-    if (latestEl) {
-        latestEl.innerHTML = entries.slice(0, 3).map(entryHtml).join('');
+    var latestList = document.getElementById('latestEntries');
+
+    if (latestList) {
+        latestList.innerHTML = missions.slice(0, 3).map(renderMission).join('');
     }
 
-    /* ---------- Archivseite ---------- */
-    var archiveEl = document.getElementById('archive');
-    if (!archiveEl) return;
+    var archiveList = document.getElementById('archive');
 
-    var chips = Array.prototype.slice.call(document.querySelectorAll('[data-filter-typ]'));
+    if (!archiveList) return;
+
+    var typeButtons = Array.prototype.slice.call(document.querySelectorAll('[data-filter-typ]'));
     var yearSelect = document.getElementById('filterYear');
-    var searchInput = document.getElementById('filterSearch');
-    var metaEl = document.getElementById('archiveMeta');
-    var pagerEl = document.getElementById('archivePager');
-    var countEl = document.getElementById('archiveCount');
+    var searchField = document.getElementById('filterSearch');
+    var metaLine = document.getElementById('archiveMeta');
+    var pager = document.getElementById('archivePager');
+    var resultCount = document.getElementById('archiveCount');
 
-    var state = { typ: 'alle', year: 'alle', q: '', page: 1 };
+    var filter = { type: 'alle', year: 'alle', query: '', page: 1 };
 
-    function readUrl() {
+    function readFiltersFromUrl() {
         var params = new URLSearchParams(window.location.search);
-        var typ = params.get('typ');
-        if (typ && (typ === 'alle' || TYP_LABEL[typ])) state.typ = typ;
+
+        var type = params.get('typ');
+        if (type && (type === 'alle' || TYPE_LABELS[type])) filter.type = type;
+
         var year = params.get('jahr');
-        if (year && /^\d{4}$/.test(year)) state.year = year;
-        var q = params.get('q');
-        if (q) state.q = q;
+        if (year && /^\d{4}$/.test(year)) filter.year = year;
+
+        var query = params.get('q');
+        if (query) filter.query = query;
+
         var page = parseInt(params.get('seite') || '1', 10);
-        if (page > 0) state.page = page;
+        if (page > 0) filter.page = page;
     }
 
-    function writeUrl() {
+    function writeFiltersToUrl() {
         var params = new URLSearchParams();
-        if (state.typ !== 'alle') params.set('typ', state.typ);
-        if (state.year !== 'alle') params.set('jahr', state.year);
-        if (state.q) params.set('q', state.q);
-        if (state.page > 1) params.set('seite', String(state.page));
-        var query = params.toString();
-        var url = window.location.pathname + (query ? '?' + query : '') + window.location.hash;
+
+        if (filter.type !== 'alle') params.set('typ', filter.type);
+        if (filter.year !== 'alle') params.set('jahr', filter.year);
+        if (filter.query) params.set('q', filter.query);
+        if (filter.page > 1) params.set('seite', String(filter.page));
+
+        var queryString = params.toString();
+        var url = window.location.pathname + (queryString ? '?' + queryString : '') + window.location.hash;
         window.history.replaceState(null, '', url);
     }
 
-    function filtered() {
-        var q = state.q.trim().toLowerCase();
-        return entries.filter(function (entry) {
-            if (state.typ !== 'alle' && entry.typ !== state.typ) return false;
-            if (state.year !== 'alle' && entry.year !== state.year) return false;
-            if (!q) return true;
-            var haystack = [entry.title, entry.detail, entry.source, entry.nr, entry.iso, dateParts(entry.iso).day + dateParts(entry.iso).year].join(' ').toLowerCase();
-            return haystack.indexOf(q) !== -1;
+    function matchingMissions() {
+        var searchTerm = filter.query.trim().toLowerCase();
+
+        return missions.filter(function (mission) {
+            if (filter.type !== 'alle' && mission.type !== filter.type) return false;
+            if (filter.year !== 'alle' && mission.year !== filter.year) return false;
+            if (!searchTerm) return true;
+
+            var date = splitDate(mission.date);
+            var searchableText = [
+                mission.title, mission.place, mission.source, mission.number, mission.date, date.day + date.year
+            ].join(' ').toLowerCase();
+
+            return searchableText.indexOf(searchTerm) !== -1;
         });
     }
 
-    function pageButtons(current, pages) {
-        var wanted = [];
-        for (var i = 1; i <= pages; i++) {
-            if (i === 1 || i === pages || Math.abs(i - current) <= 1) wanted.push(i);
-        }
-        var out = '';
-        var previous = 0;
-        wanted.forEach(function (page) {
-            if (previous && page - previous > 1) out += '<span class="pager-gap">&hellip;</span>';
-            out += '<button type="button" class="pager-btn" data-page="' + page + '"' +
-                (page === current ? ' aria-current="page"' : '') + '>' + page + '</button>';
-            previous = page;
-        });
-        return out;
-    }
+    function renderArchive(scrollToTop) {
+        var matches = matchingMissions();
+        var pageCount = Math.max(1, Math.ceil(matches.length / ENTRIES_PER_PAGE));
 
-    function render(scrollToTop) {
-        var list = filtered();
-        var pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
-        if (state.page > pages) state.page = pages;
-        var start = (state.page - 1) * PER_PAGE;
-        var slice = list.slice(start, start + PER_PAGE);
+        if (filter.page > pageCount) filter.page = pageCount;
 
-        archiveEl.innerHTML = slice.length
-            ? slice.map(entryHtml).join('')
+        var firstIndex = (filter.page - 1) * ENTRIES_PER_PAGE;
+        var visibleMissions = matches.slice(firstIndex, firstIndex + ENTRIES_PER_PAGE);
+
+        archiveList.innerHTML = visibleMissions.length
+            ? visibleMissions.map(renderMission).join('')
             : '<p class="archive-empty">Für diese Auswahl sind keine Einsätze hinterlegt.</p>';
 
-        var from = list.length ? start + 1 : 0;
-        var to = Math.min(start + PER_PAGE, list.length);
-        if (metaEl) {
-            metaEl.innerHTML = '<span>' + list.length + ' Einsätze in der Auswahl</span>' +
-                '<span>Einträge ' + from + '–' + to + ' von ' + list.length + '</span>';
+        var firstShown = matches.length ? firstIndex + 1 : 0;
+        var lastShown = Math.min(firstIndex + ENTRIES_PER_PAGE, matches.length);
+
+        if (metaLine) {
+            metaLine.innerHTML = '<span>' + matches.length + ' Einsätze in der Auswahl</span>' +
+                '<span>Einträge ' + firstShown + '–' + lastShown + ' von ' + matches.length + '</span>';
         }
-        if (countEl) countEl.textContent = String(list.length);
 
-        var nav = '';
-        nav += '<button type="button" class="pager-btn" data-page="' + (state.page - 1) + '"' +
-            (state.page === 1 ? ' aria-disabled="true"' : '') + '>&larr; Zurück</button>';
-        nav += pageButtons(state.page, pages);
-        nav += '<button type="button" class="pager-btn" data-page="' + (state.page + 1) + '"' +
-            (state.page === pages ? ' aria-disabled="true"' : '') + '>Weiter &rarr;</button>';
+        if (resultCount) resultCount.textContent = String(matches.length);
 
-        pagerEl.innerHTML = '<div class="pager-pages">' + nav + '</div>' +
-            '<span class="pager-info">Seite ' + state.page + ' von ' + pages + '</span>';
+        pager.innerHTML = window.FFW.renderPager(
+            filter.page,
+            pageCount,
+            'Seite ' + filter.page + ' von ' + pageCount
+        );
 
-        chips.forEach(function (chip) {
-            chip.setAttribute('aria-pressed', String(chip.getAttribute('data-filter-typ') === state.typ));
+        typeButtons.forEach(function (button) {
+            button.setAttribute('aria-pressed', String(button.getAttribute('data-filter-typ') === filter.type));
         });
-        if (yearSelect) yearSelect.value = state.year;
-        if (searchInput && searchInput.value !== state.q) searchInput.value = state.q;
 
-        writeUrl();
+        if (yearSelect) yearSelect.value = filter.year;
+        if (searchField && searchField.value !== filter.query) searchField.value = filter.query;
+
+        writeFiltersToUrl();
 
         if (scrollToTop) {
-            var top = document.getElementById('archivTop');
-            if (top) top.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            var topAnchor = document.getElementById('archivTop');
+            if (topAnchor) topAnchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
     }
 
-    chips.forEach(function (chip) {
-        chip.addEventListener('click', function () {
-            state.typ = chip.getAttribute('data-filter-typ');
-            state.page = 1;
-            render();
+    typeButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+            filter.type = button.getAttribute('data-filter-typ');
+            filter.page = 1;
+            renderArchive();
         });
     });
 
     if (yearSelect) {
         yearSelect.addEventListener('change', function () {
-            state.year = yearSelect.value;
-            state.page = 1;
-            render();
+            filter.year = yearSelect.value;
+            filter.page = 1;
+            renderArchive();
         });
     }
 
-    if (searchInput) {
-        var timer = null;
-        searchInput.addEventListener('input', function () {
-            window.clearTimeout(timer);
-            timer = window.setTimeout(function () {
-                state.q = searchInput.value;
-                state.page = 1;
-                render();
+    if (searchField) {
+        var searchTimer = null;
+
+        searchField.addEventListener('input', function () {
+            window.clearTimeout(searchTimer);
+            searchTimer = window.setTimeout(function () {
+                filter.query = searchField.value;
+                filter.page = 1;
+                renderArchive();
             }, 180);
         });
     }
 
-    pagerEl.addEventListener('click', function (event) {
+    pager.addEventListener('click', function (event) {
         var button = event.target.closest('[data-page]');
         if (!button) return;
-        var page = parseInt(button.getAttribute('data-page'), 10);
-        if (!page || page < 1) return;
-        state.page = page;
-        render(true);
+
+        var requestedPage = parseInt(button.getAttribute('data-page'), 10);
+        if (!requestedPage || requestedPage < 1) return;
+
+        filter.page = requestedPage;
+        renderArchive(true);
     });
 
-    readUrl();
-    render();
+    readFiltersFromUrl();
+    renderArchive();
 })();
