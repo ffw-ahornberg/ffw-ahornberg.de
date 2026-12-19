@@ -1,13 +1,3 @@
-/* =========================================================
-   Einsatzarchiv – zentrale Datenquelle
-   ---------------------------------------------------------
-   Neuer Einsatz? Oben einfügen (neueste zuerst):
-   ["JJJJ-MM-TT", "Uhrzeit", "Nr.", "typ", "Titel", "Ort / Details", "Quelle", "galerie"]
-
-   typ:      brand | thl | bma | sonstig
-   galerie:  optionale Kennung einer Bildergalerie (z. B. "5mai26")
-   ========================================================= */
-
 const EINSAETZE = [
     ["2026-12-08", "", "–", "brand", "Gartenhütte in Brand", "Oberpferdt", "FF Ahornberg"],
     ["2026-09-19", "", "–", "thl", "Verkehrsunfall", "Münchberg", "FF Ahornberg (Website)"],
