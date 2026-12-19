@@ -216,6 +216,24 @@
                 ['pics/einsaetze/2026-07-25/4.webp', 'VU mit Pkw – Bild 4']
             ]
         },
+        'e-2026-05-05': {
+            title: 'Scheunenbrand Weißenreuth',
+            images: [
+                ['pics/einsaetze/2026-05-05/1.webp', 'Scheunenbrand Weißenreuth – Bild 1'],
+                ['pics/einsaetze/2026-05-05/2.webp', 'Scheunenbrand Weißenreuth – Bild 2'],
+                ['pics/einsaetze/2026-05-05/3.webp', 'Scheunenbrand Weißenreuth – Bild 3'],
+                ['pics/einsaetze/2026-05-05/4.webp', 'Scheunenbrand Weißenreuth – Bild 4'],
+                ['pics/einsaetze/2026-05-05/5.webp', 'Scheunenbrand Weißenreuth – Bild 5'],
+                ['pics/einsaetze/2026-05-05/6.webp', 'Scheunenbrand Weißenreuth – Bild 6'],
+                ['pics/einsaetze/2026-05-05/7.webp', 'Scheunenbrand Weißenreuth – Bild 7'],
+                ['pics/einsaetze/2026-05-05/8.webp', 'Scheunenbrand Weißenreuth – Bild 8'],
+                ['pics/einsaetze/2026-05-05/9.webp', 'Scheunenbrand Weißenreuth – Bild 9'],
+                ['pics/einsaetze/2026-05-05/10.webp', 'Scheunenbrand Weißenreuth – Bild 10'],
+                ['pics/einsaetze/2026-05-05/11.webp', 'Scheunenbrand Weißenreuth – Bild 11'],
+                ['pics/einsaetze/2026-05-05/12.webp', 'Scheunenbrand Weißenreuth – Bild 12'],
+                ['pics/einsaetze/2026-05-05/13.webp', 'Scheunenbrand Weißenreuth – Bild 13']
+            ]
+        },
         'e-2025-04-14': {
             title: 'B5 – Brand landwirtschaftliches Anwesen',
             images: [
@@ -318,24 +336,6 @@
                 ['pics/einsaetze/2021-05-08/4.webp', 'VU – Person eingeklemmt – Bild 4']
             ]
         },
-        '5mai26': {
-            title: 'Scheunenbrand Weißlenreuth (05.05.2026)',
-            images: [
-                ['pics/5mai26/1.webp', 'Scheunenbrand Weißlenreuth'],
-                ['pics/5mai26/2.webp', 'Scheunenbrand Weißlenreuth'],
-                ['pics/5mai26/3.webp', 'Scheunenbrand Weißlenreuth'],
-                ['pics/5mai26/4.webp', 'Scheunenbrand Weißlenreuth'],
-                ['pics/5mai26/5.webp', 'Scheunenbrand Weißlenreuth'],
-                ['pics/5mai26/6.webp', 'Scheunenbrand Weißlenreuth'],
-                ['pics/5mai26/7.webp', 'Scheunenbrand Weißlenreuth'],
-                ['pics/5mai26/8.webp', 'Scheunenbrand Weißlenreuth'],
-                ['pics/5mai26/9.webp', 'Scheunenbrand Weißlenreuth'],
-                ['pics/5mai26/10.webp', 'Scheunenbrand Weißlenreuth'],
-                ['pics/5mai26/11.webp', 'Scheunenbrand Weißlenreuth'],
-                ['pics/5mai26/12.webp', 'Scheunenbrand Weißlenreuth'],
-                ['pics/5mai26/13.webp', 'Scheunenbrand Weißlenreuth']
-            ]
-        }
     };
 
     var lightbox = document.getElementById('lightbox');
