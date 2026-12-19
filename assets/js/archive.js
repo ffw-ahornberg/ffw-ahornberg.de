@@ -60,16 +60,20 @@
     }
 
     /* ---------- Startseite: Kennzahlen + letzte Einsätze ---------- */
-    var totalEl = document.querySelector('[data-stat="total"]');
-    if (totalEl) {
-        totalEl.textContent = String(entries.length);
+    var totalEls = document.querySelectorAll('[data-stat="total"]');
+    if (totalEls.length) {
         var years = entries.map(function (entry) { return entry.year; }).sort();
-        var rangeEl = document.querySelector('[data-stat="range"]');
-        if (rangeEl) rangeEl.textContent = years[0] + '–' + years[years.length - 1];
-        var brandEl = document.querySelector('[data-stat="brand"]');
-        if (brandEl) brandEl.textContent = String(entries.filter(function (e) { return e.typ === 'brand'; }).length);
-        var thlEl = document.querySelector('[data-stat="thl"]');
-        if (thlEl) thlEl.textContent = String(entries.filter(function (e) { return e.typ === 'thl'; }).length);
+        var stats = {
+            total: String(entries.length),
+            range: years[0] + '–' + years[years.length - 1],
+            brand: String(entries.filter(function (e) { return e.typ === 'brand'; }).length),
+            thl: String(entries.filter(function (e) { return e.typ === 'thl'; }).length)
+        };
+        Object.keys(stats).forEach(function (key) {
+            document.querySelectorAll('[data-stat="' + key + '"]').forEach(function (el) {
+                el.textContent = stats[key];
+            });
+        });
     }
 
     var latestEl = document.getElementById('latestEntries');

@@ -9,6 +9,7 @@
    ========================================================= */
 
 const EINSAETZE = [
+    ["2026-12-08", "", "–", "brand", "Gartenhütte in Brand", "Oberpferdt", "FF Ahornberg"],
     ["2026-09-19", "", "–", "thl", "Verkehrsunfall", "Münchberg", "FF Ahornberg (Website)"],
     ["2026-07-25", "ca. 09:26", "16/2026", "thl", "Verkehrsunfall mit Ölspur", "Zwischen Reuthlas und Münchberg", "FF Konradsreuth (FB)"],
     ["2026-05-05", "", "–", "brand", "Bewohntes Haus / Scheunenbrand mit Gasflaschen", "Weißlenreuth", "FF Ahornberg (Website)", "5mai26"],
