@@ -64,7 +64,6 @@ window.GALLERIES = {
     'fb-mannschaft': {
         title: 'Mannschaft & Geschichte',
         images: [
-            ['/pics/fb/mannschaft.webp', 'Die Mannschaft der FF Ahornberg'],
             ['/pics/fb/ahornberg-historisch.webp', 'Ahornberg – historische Ansicht'],
             ['/pics/fb/pferdefuhrwerk.webp', 'Historische Aufnahme mit Pferdefuhrwerk'],
             ['/pics/fb/luftbild-ahornberg.webp', 'Ahornberg aus der Luft'],
