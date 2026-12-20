@@ -149,26 +149,58 @@
     var lightboxImage = lightbox.querySelector('img');
     var lightboxTitle = lightbox.querySelector('[data-lightbox-caption]');
     var lightboxCounter = lightbox.querySelector('[data-lightbox-counter]');
+    var currentImages = [];
+    var currentIndex = 0;
     var openedGalleryKey = null;
-    var openedImageIndex = 0;
     var focusBeforeOpening = null;
 
-    function showCurrentImage() {
-        var gallery = galleries[openedGalleryKey];
-        if (!gallery) return;
+    function largestSource(image) {
+        var candidates = image.getAttribute('srcset');
+        if (!candidates) return image.getAttribute('src');
 
-        var image = gallery.images[openedImageIndex];
-        lightboxImage.src = image[0];
-        lightboxImage.alt = image[1];
-        lightboxTitle.textContent = gallery.title;
-        lightboxCounter.textContent = (openedImageIndex + 1) + ' / ' + gallery.images.length;
+        return candidates.split(',').pop().trim().split(' ')[0];
     }
 
-    function openGallery(galleryKey, imageIndex) {
-        if (!galleries[galleryKey]) return;
+    function imagesFor(galleryKey) {
+        var tiles = Array.prototype.slice.call(document.querySelectorAll('[data-gallery="' + galleryKey + '"]'))
+            .filter(function (tile) { return tile.querySelector('img'); });
 
+        if (tiles.length) {
+            return {
+                tiles: tiles,
+                images: tiles.map(function (tile) {
+                    var image = tile.querySelector('img');
+                    return [largestSource(image), image.getAttribute('alt') || ''];
+                })
+            };
+        }
+
+        var gallery = galleries[galleryKey];
+        return { tiles: [], images: gallery ? gallery.images : [] };
+    }
+
+    function showCurrentImage() {
+        var image = currentImages[currentIndex];
+        if (!image) return;
+
+        lightboxImage.src = image[0];
+        lightboxImage.alt = image[1];
+        lightboxCounter.textContent = (currentIndex + 1) + ' / ' + currentImages.length;
+
+        var gallery = galleries[openedGalleryKey];
+        lightboxTitle.textContent = gallery ? gallery.title : '';
+    }
+
+    function openGallery(trigger) {
+        var galleryKey = trigger.getAttribute('data-gallery');
+        var found = imagesFor(galleryKey);
+        if (!found.images.length) return;
+
+        currentImages = found.images;
+        currentIndex = found.tiles.length
+            ? Math.max(found.tiles.indexOf(trigger), 0)
+            : parseInt(trigger.getAttribute('data-index') || '0', 10);
         openedGalleryKey = galleryKey;
-        openedImageIndex = imageIndex || 0;
         focusBeforeOpening = document.activeElement;
 
         showCurrentImage();
@@ -188,10 +220,9 @@
     }
 
     function showImageAtOffset(offset) {
-        var gallery = galleries[openedGalleryKey];
-        if (!gallery) return;
+        if (!currentImages.length) return;
 
-        openedImageIndex = (openedImageIndex + offset + gallery.images.length) % gallery.images.length;
+        currentIndex = (currentIndex + offset + currentImages.length) % currentImages.length;
         showCurrentImage();
     }
 
@@ -200,10 +231,7 @@
 
         if (galleryTrigger) {
             event.preventDefault();
-            openGallery(
-                galleryTrigger.getAttribute('data-gallery'),
-                parseInt(galleryTrigger.getAttribute('data-index') || '0', 10)
-            );
+            openGallery(galleryTrigger);
             return;
         }
 
