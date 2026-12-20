@@ -74,6 +74,13 @@ python3 -m http.server 8000
 Dann `http://localhost:8000` im Browser öffnen. Bitte über den Server und nicht per Doppelklick,
 sonst greifen die absoluten Pfade nicht.
 
+## Änderungen an CSS oder JavaScript
+
+Die Verweise auf Stylesheet und Skripte tragen eine Versionsnummer, zum Beispiel
+`/assets/js/site.js?v=20261220`. Nach jeder Änderung an `assets/` diese Nummer in allen Seiten
+hochziehen, sonst zeigen Browser und Handys noch die alte Datei aus dem Cache. Ein Datum als
+Nummer reicht.
+
 ## Veröffentlichen
 
 Änderungen auf `main` pushen, GitHub Pages baut die Seite automatisch neu. Die Domain steht in
